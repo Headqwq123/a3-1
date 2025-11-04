@@ -38,7 +38,7 @@ ON CONFLICT (email) DO NOTHING;
 
 
 Run
-python app.py
+py main.py
 
 
 On first run, the app:
