@@ -1,0 +1,64 @@
+A3-1 JINTANGMEI
+
+Language: Python
+
+Libraries: psycopg2-binary, python-dotenv
+
+Quick Start
+
+#  Install dependencies
+pip install -r requirements.txt
+
+
+
+Environment Variables
+
+Example: postgresql://<user>:<password>@<host>:<port>/<database>
+
+
+DATABASE_URL=postgresql://postgres:yuyu0325@localhost:5432/app
+
+
+
+Initialize database and populate data(example name: app)
+CREATE TABLE IF NOT EXISTS students (
+  student_id SERIAL PRIMARY KEY,
+  first_name TEXT NOT NULL,
+  last_name  TEXT NOT NULL,
+  email      TEXT NOT NULL UNIQUE,
+  enrollment_date DATE
+);
+
+INSERT INTO students (first_name, last_name, email, enrollment_date) VALUES
+('John', 'Doe', 'john.doe@example.com', '2023-09-01'),
+('Jane', 'Smith', 'jane.smith@example.com', '2023-09-01'),
+('Jim', 'Beam',  'jim.beam@example.com',  '2023-09-02')
+ON CONFLICT (email) DO NOTHING;
+
+
+
+Run
+python app.py
+
+
+On first run, the app:
+
+Creates the students table if it doesn’t exist
+
+
+Shows a menu:
+
+==== Students Menu ====
+1) Get all students
+2) Add a student
+3) Update a student's email
+4) Delete a student
+5) Exit
+Choose an option (1-5):
+
+Input Notes
+
+Enrollment date format: YYYY-MM-DD
+
+
+
